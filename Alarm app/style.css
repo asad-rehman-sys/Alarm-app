@@ -1,0 +1,461 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    overflow-y: auto;
+    max-height: 90vh;
+}
+
+/* Header & Weather */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.weather-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.weather-info h3 {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.weather-details {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+#temperature {
+    font-size: 32px;
+}
+
+#weather-desc {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.weather-location {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.btn-refresh {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-refresh:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(20deg);
+}
+
+/* Time Display */
+.time-display {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.current-time {
+    font-size: 64px;
+    font-weight: bold;
+    color: #333;
+    font-family: 'Courier New', monospace;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.date-display {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Input Section */
+.input-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.input-section h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input-group input[type="time"] {
+    font-size: 16px;
+    padding: 15px;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Alarms Section */
+.alarms-section {
+    margin-top: 30px;
+}
+
+.alarms-section h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.alarms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.no-alarms {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+    font-size: 14px;
+}
+
+.alarm-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.alarm-item:hover {
+    background: #f0f1fa;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+}
+
+.alarm-item-info {
+    flex: 1;
+}
+
+.alarm-item-time {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.alarm-item-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 3px;
+}
+
+.alarm-item-status {
+    font-size: 12px;
+    color: #999;
+}
+
+.alarm-item-label.no-label {
+    color: #ccc;
+    font-style: italic;
+}
+
+.btn-delete {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s ease;
+}
+
+.btn-delete:hover {
+    background: #ff5252;
+}
+
+.btn-edit {
+    background: #4ecdc4;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-right: 8px;
+    transition: background 0.2s ease;
+}
+
+.btn-edit:hover {
+    background: #45b8ae;
+}
+
+.alarm-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+/* Alarm Notification */
+.alarm-notification {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+}
+
+.alarm-notification.hidden {
+    display: none;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.alarm-popup {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    max-width: 400px;
+    animation: ring 0.5s ease-in-out infinite;
+}
+
+@keyframes ring {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(2deg);
+    }
+    75% {
+        transform: rotate(-2deg);
+    }
+}
+
+.alarm-popup h2 {
+    font-size: 32px;
+    color: #ff6b6b;
+    margin-bottom: 15px;
+}
+
+#alarm-label-display {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.alarm-time-display {
+    font-size: 48px;
+    font-weight: bold;
+    color: #667eea;
+    margin: 20px 0;
+    font-family: 'Courier New', monospace;
+}
+
+.alarm-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.btn-snooze,
+.btn-dismiss {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    max-width: 150px;
+}
+
+.btn-snooze {
+    background: #4ecdc4;
+    color: white;
+}
+
+.btn-snooze:hover {
+    background: #45b8ae;
+    transform: translateY(-2px);
+}
+
+.btn-dismiss {
+    background: #ff6b6b;
+    color: white;
+}
+
+.btn-dismiss:hover {
+    background: #ff5252;
+    transform: translateY(-2px);
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+/* Scrollbar Styling */
+.alarms-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.alarms-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.alarms-list::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+.alarms-list::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .current-time {
+        font-size: 48px;
+    }
+
+    .weather-details {
+        font-size: 18px;
+    }
+
+    #temperature {
+        font-size: 24px;
+    }
+
+    .alarm-popup {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+
+    .alarm-time-display {
+        font-size: 36px;
+    }
+
+    .alarm-buttons {
+        flex-direction: column;
+    }
+
+    .btn-snooze,
+    .btn-dismiss {
+        max-width: 100%;
+    }
+}

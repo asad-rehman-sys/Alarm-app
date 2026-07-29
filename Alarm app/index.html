@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarm App with Weather</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Weather -->
+        <div class="header">
+            <div class="weather-section">
+                <div class="weather-info">
+                    <h3>Weather</h3>
+                    <div class="weather-details">
+                        <span id="temperature">--°C</span>
+                        <span id="weather-desc">Loading...</span>
+                    </div>
+                    <div class="weather-location">
+                        <span id="location">--</span>
+                    </div>
+                </div>
+                <button id="refresh-weather" class="btn-refresh">🔄</button>
+            </div>
+        </div>
+
+        <!-- Current Time Display -->
+        <div class="time-display">
+            <div class="current-time" id="current-time">00:00:00</div>
+            <div class="date-display" id="current-date">Loading...</div>
+        </div>
+
+        <!-- Alarm Input Section -->
+        <div class="input-section">
+            <h2>Set Alarm</h2>
+            <div class="input-group">
+                <input type="time" id="alarm-time" required>
+                <input type="text" id="alarm-label" placeholder="Alarm label (optional)">
+                <input type="number" id="alarm-snooze" placeholder="Snooze (mins)" min="1" max="60" value="5">
+            </div>
+            <button id="add-alarm-btn" class="btn-primary">Add Alarm</button>
+        </div>
+
+        <!-- Alarms List -->
+        <div class="alarms-section">
+            <h2>Active Alarms</h2>
+            <div id="alarms-list" class="alarms-list">
+                <p class="no-alarms">No alarms set</p>
+            </div>
+        </div>
+
+        <!-- Alarm Notification -->
+        <div id="alarm-notification" class="alarm-notification hidden">
+            <div class="alarm-popup">
+                <h2>⏰ Alarm!</h2>
+                <p id="alarm-label-display">Alarm</p>
+                <div class="alarm-time-display" id="alarm-time-display">00:00</div>
+                <div class="alarm-buttons">
+                    <button id="snooze-btn" class="btn-snooze">Snooze</button>
+                    <button id="dismiss-btn" class="btn-dismiss">Dismiss</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay for Notification -->
+        <div id="notification-overlay" class="overlay hidden"></div>
+    </div>
+
+    <!-- Audio for Alarm -->
+    <audio id="alarm-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
